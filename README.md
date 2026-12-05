@@ -8,18 +8,20 @@ Simple Terminal+ is a beautiful, SIXEL-capable, lightweight terminal (~100KB) wi
 
 This is a fork of [st](https://st.suckless.org) that bundles a curated set of patches and quality-of-life features:
 - **Features SIXEL support!** Allows editors such as Neovim to display images via [plugins](https://github.com/3rd/image.nvim), or `lsix` to list images.
+- **Perfect for Agentic AI use**, works well with harnesses, and tmux usage allows sessions to be easily resumed.
 - Automatically install a [nerd-font](https://www.nerdfonts.com/) or download a beautiful [Gogh](https://gogh-co.github.io/Gogh/) color scheme via the `st-config` command.
 - Customizable color scheme with built-in support for over 300+ [Gogh](https://gogh-co.github.io/Gogh/) color schemes.
 - Proper "Open Terminal Here" integration for Nautilus, including "Open in Remote/Local Terminal" for remote connections.
 - Minimal configuration file in `~/.st.conf` to store all settings.
 - Auto-calculate default font size (Shift+Ctrl+PgUp/PgDn to change).
+- Highlight URLs (hold Ctrl) and follow with a click.
 - Scrollback (Shift+Mouse Scroll or Shift+PgUp/PgDn).
 - Working directory (needed for "Open Terminal Here" integration).
 - Desktop entry (for menu shortcuts).
 - Transparent backgrounds (alpha value).
 - Blinking cursor (square box).
 - One clipboard (better cut/paste).
-- Fullscreen support (F11/Alt-Enter).
+- Fullscreen support (F11).
 - Bold-is-not-bright patch (accurate bold colors)
 - AppImage version will work even on 10 year old distros.
 - Easy AppImage install flow via AM: `am i st+`
