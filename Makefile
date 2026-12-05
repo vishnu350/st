@@ -6,6 +6,16 @@ include config.mk
 
 SRC = st.c x.c sixel.c
 OBJ = $(SRC:.c=.o)
+PATCH_ORDER = \
+	st-blinking_cursor-20230819-3a6d6d7.diff \
+	st-bold-is-not-bright-20190127-3be4cf1.diff \
+	st-clipboard-0.8.3.diff \
+	st+-config-file-0.9.3.diff \
+	st+-custom-color-theme-0.9.3.diff \
+	st+-misc-patch-0.9.3.diff \
+	st-sixel-alpha-fullscreen-scrollback-0.9.3.diff \
+	st-workingdir-20200317-51e19ea.diff \
+	st-clickurl-0.9.3.diff
 
 all: st
 
@@ -57,7 +67,7 @@ patch: clean
 	git checkout .
 	rm -rf patches
 	mv patches.bak patches
-	$(foreach var, $(shell ls patches), printf "\nSource: $(var)\n"; patch -p1 --verbose < patches/$(var);)
+	$(foreach var, $(PATCH_ORDER), printf "\nSource: $(var)\n"; patch -p1 --verbose < patches/$(var);)
 	sed "s/VERSION/$(VERSION)/g" < st.1 > st+.1
 ifndef STATIC
 	sed -i 's/$$APPDIR\///g' x.c
