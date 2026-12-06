@@ -216,6 +216,27 @@ _uninstall_st() {
 	exit 0
 }
 
+# Function to configure the Shift+Enter key
+_setup_shiftenter() {
+	printf "\nShift+Enter can send a dedicated escape sequence so applications\nsuch as text editors and chat clients insert a new line instead of\nsending the input. Choose off if an application expects plain Enter.\n\n"
+	read -rep "Enter Shift+Enter behaviour (csi-u / off), default csi-u: " shiftenter
+	case "$shiftenter" in
+		""|csi-u) shiftenter="csi-u" ;;
+		off) shiftenter="off" ;;
+		*)
+			printf "Invalid choice, setting default Shift+Enter behaviour.\n"
+			shiftenter="csi-u"
+			;;
+	esac
+
+	# Update ~/.st.conf, adding the option to older config files
+	grep -q "^shiftenter=" "$HOME"/.st.conf || sed -i '/^alpha=/a shiftenter="csi-u"' "$HOME"/.st.conf || _error_handler
+	sed -i "s/^shiftenter=.*/shiftenter=\"${shiftenter}\"/" "$HOME"/.st.conf || _error_handler
+
+	# Pause for any key
+	echo && read -n 1 -rp "Press any key to return or CTRL+C to exit..."
+}
+
 # Function to reset ~/.st.conf
 _reset_st() {
 	printf "\n\033[1mWARNING: This will reset your current st+ configuration !!!\033[0m\n\n"
@@ -223,7 +244,7 @@ _reset_st() {
 	rm -f "$HOME"/.st.conf
 	# Run st+ as a child process in bg, wait for it to finish generating .st.conf and then destroy it
 	st+ >/dev/null 2>&1 &
-	timeout 5 bash -c 'while [ ! -f "$HOME"/.st.conf ] || [ $(wc -l < "$HOME"/.st.conf) -ne 28 ]; do :; done'
+	timeout 5 bash -c 'while [ ! -f "$HOME"/.st.conf ] || [ $(wc -l < "$HOME"/.st.conf) -ne 29 ]; do :; done'
 	kill $! 2>/dev/null
 	# Pause for any key
 	echo && read -n 1 -rp "Done. Press any key to return or CTRL+C to exit..."
@@ -291,8 +312,9 @@ printf "2. Font download and configuration \033[1m(local)\033[0m\n"
 printf "3. Font download and configuration \033[1m(system-wide)\033[0m\n"
 printf "4. Install manpage, terminfo, and extension \033[1m(system-wide)\033[0m\n"
 printf "5. Uninstall st+ and related files \033[1m(system-wide)\033[0m\n"
-printf "6. Reset st+ configuration\n"
-printf "7. Display st+ manpage\n\n"
+printf "6. Shift+Enter key behaviour\n"
+printf "7. Reset st+ configuration\n"
+printf "8. Display st+ manpage\n\n"
 read -rep "Enter your choice: " choice
 case $choice in
 	1) _setup_colors ;;
@@ -300,8 +322,9 @@ case $choice in
 	3) _setup_fonts 0 ;;
 	4) _setup_extras ;;
 	5) _uninstall_st ;;
-	6) _reset_st ;;
-	7) man st+ || read -r ;;
+	6) _setup_shiftenter ;;
+	7) _reset_st ;;
+	8) man st+ || read -r ;;
 	*) _exit_handler 0 ;;
 esac
 done

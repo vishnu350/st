@@ -104,7 +104,14 @@ Configuration values such as font settings and alpha values will be stored in `~
 
 If this file does not exist or was deleted, it will be regenerated with safe defaults.
 
-Supported configuration values: `font rows cols alpha colorname`
+Supported configuration values: `font rows cols alpha colorname shiftenter`
+
+`shiftenter` selects the Shift+Enter behaviour: `csi-u` (default) sends a sequence that modern terminal apps read as a new line, `off` makes Shift+Enter behave like plain Enter.
+
+Running inside tmux additionally needs extended keys enabled, otherwise tmux reports Shift+Enter as plain Enter. Add this to `~/.tmux.conf`:
+
+    set -g extended-keys on
+    set -g extended-keys-format csi-u
 
 For the nautilus extension to work make sure to install `python3-nautilus`, but remove `nautilus-extension-gnome-terminal` to avoid conflict.
 

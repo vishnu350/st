@@ -2,7 +2,7 @@ diff --git a/x.c b/x.c
 index d73152b..67a493e 100644
 --- a/x.c
 +++ b/x.c
-@@ -254,6 +254,78 @@ static char *opt_title = NULL;
+@@ -254,6 +254,86 @@ static char *opt_title = NULL;
  
  static uint buttons; /* bit field of pressed buttons */
  
@@ -42,6 +42,7 @@ index d73152b..67a493e 100644
 +		fprintf(fp, "rows=\"%d\"\n", rows);
 +		fprintf(fp, "cols=\"%d\"\n", cols);
 +		fprintf(fp, "alpha=\"%f\"\n", alpha);
++		fprintf(fp, "shiftenter=\"csi-u\"\n");
 +		fprintf(fp, "\n## Primary 16 colors\n");
 +		for (n=0; n<16; n++)
 +			fprintf(fp, "colorname[%d]=\"%s\"\n", n, colorname[n]);
@@ -65,6 +66,13 @@ index d73152b..67a493e 100644
 +			cols = strtol(results, NULL, 10);
 +		else if (sscanf(line, "alpha=\"%5[^\"]\"", results) == 1)
 +			alpha = strtof(results, NULL);
++		else if (sscanf(line, "shiftenter=\"%5[^\"]\"", results) == 1) {
++			/* only "off" is honoured, anything else keeps the CSI-u mapping */
++			if (!strcmp(results, "off"))
++				strcpy(shiftenter_seq, "\r");
++			else
++				strcpy(shiftenter_seq, "\033[13;2u");
++		}
 +		else if (sscanf(line, "colorname[%d]=\"%7[^\"]\"", &n, results) == 2) {
 +			if ((n<16) || BETWEEN(n, 256, 258)) {
 +				colorname[n] = xmalloc(7);

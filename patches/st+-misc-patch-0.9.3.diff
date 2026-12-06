@@ -35,6 +35,24 @@ index 2cd740a..315f8c9 100644
  	{ XK_ANY_MOD,           Button5, ttysend,        {.s = "\005"} },
  };
  
+@@ -237,6 +238,9 @@ static uint ignoremod = Mod2Mask|XK_SWITCH_MOD;
+ static uint ignoremod = Mod2Mask|XK_SWITCH_MOD;
+ 
++/* Shift+Enter sequence; ~/.st.conf shiftenter="off" restores plain Enter. */
++static char shiftenter_seq[16] = "\033[13;2u";
++
+ /*
+  * This is the huge key array which defines all compatibility to the Linux
+  * world. Please decide about changes wisely.
+  */
+@@ -335,6 +339,7 @@ static Key key[] = {
+ 	{ XK_Right,         XK_ANY_MOD,     "\033OC",        0,   +1},
+ 	{ XK_ISO_Left_Tab,  ShiftMask,      "\033[Z",        0,    0},
+ 	{ XK_Return,        Mod1Mask,       "\033\r",        0,    0},
++	{ XK_Return,        ShiftMask,      shiftenter_seq,  0,    0},
+ 	{ XK_Return,        XK_ANY_MOD,     "\r",            0,    0},
+ 	{ XK_Insert,        ShiftMask,      "\033[4l",      -1,    0},
+ 	{ XK_Insert,        ShiftMask,      "\033[2;2~",    +1,    0},
 @@ -346,7 +347,7 @@ static Key key[] = {
  	{ XK_Delete,        ControlMask,    "\033[3;5~",    +1,    0},
  	{ XK_Delete,        ShiftMask,      "\033[2K",      -1,    0},
@@ -186,7 +204,7 @@ index 39120b4..c88f736 100644
 +If this file does not exist or was deleted, it will be regenerated with safe defaults.
 +
 +Supported configuration values:
-+.B font rows cols alpha colorname
++.B font rows cols alpha colorname shiftenter
  .SH AUTHORS
  See the LICENSE file for the authors.
  .SH LICENSE
