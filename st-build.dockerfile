@@ -2,8 +2,8 @@
 ## 1. podman build --platform linux/x86-64 -t st-build -f st-build.dockerfile
 ## 2. podman run -it --platform linux/x86-64 --name st-build --device /dev/fuse --cap-add SYS_ADMIN --security-opt unmask=ALL st-build:latest
 ## To run this image using podman (aarch64):
-## 1. podman build --platform linux/aarch64 -t st-build-arm -f st-build.dockerfile
-## 2. podman run -it --platform linux/aarch64 --name st-build-arm --device /dev/fuse --cap-add SYS_ADMIN --security-opt unmask=ALL st-build-arm:latest
+## 1. podman build --platform linux/arm64 -t st-build-arm -f st-build.dockerfile
+## 2. podman run -it --platform linux/arm64 --name st-build-arm --device /dev/fuse --cap-add SYS_ADMIN --security-opt unmask=ALL st-build-arm:latest
 
 # Use the official Debian Bullseye (EOL:08/2026) for older GLIBC
 FROM debian:bullseye

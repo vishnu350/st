@@ -235,11 +235,11 @@ sed -i "0,/^Icon=/s|^Icon=.*|Icon=$ICON_ENTRY|" ./*.desktop 2>/dev/null
 # Search for icon in priority order
 for ext in png svg xpm; do
 	if test -f ../*."$ext"; then
-		cp ../*."$ext" ./"$ICON_ENTRY.$ext" && icon_found="true"
+		cp ../*."$ext" .DirIcon && icon_found="true"
 	elif test -f ../../*."$ext"; then
-		cp ../../*."$ext" ./"$ICON_ENTRY.$ext" && icon_found="true"
+		cp ../../*."$ext" .DirIcon && icon_found="true"
 	elif test -f ../../../*."$ext"; then
-		cp ../../../*."$ext" ./"$ICON_ENTRY.$ext" && icon_found="true"
+		cp ../../../*."$ext" .DirIcon && icon_found="true"
 	fi
 done
 
@@ -262,7 +262,7 @@ cd .. || exit 1
 _appimagetool() {
 	if ! command -v appimagetool >/dev/null; then
 		if [ ! -f ./appimagetool ]; then
-			_use_online_downloader https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-"$(uname -m)".AppImage ./appimagetool
+			_use_online_downloader https://github.com/pkgforge-dev/appimagetool/releases/download/0.7.1/appimagetool-full-"$(uname -m)"-linux ./appimagetool
 		fi
 		chmod a+x ./appimagetool
 		./appimagetool "$@"
