@@ -219,9 +219,8 @@ _uninstall_st() {
 # Function to configure the Shift+Enter key
 _setup_shiftenter() {
 	printf "\n\033[1mAllow Shift+Enter to send a dedicated csi-u sequence?\033[0m\n\n"
-	printf "Insert a new line instead of sending the input into applications such as text editors and chat clients.\n"
-	printf "Choose off if an application expects plain Enter.\n\n"
-	read -rep "Enter Shift+Enter behavior — off or csi-u (default): " shiftenter
+	printf "Insert a new line instead of sending the input into apps\nsuch as text editors and chat clients.\n\n"
+	read -rep "Enter Shift+Enter behaviour — off or csi-u (default): " shiftenter
 	case "$shiftenter" in
 		""|csi-u) shiftenter="csi-u" ;;
 		off) shiftenter="off" ;;
@@ -314,8 +313,8 @@ printf "2. Font download and configuration \033[1m(local)\033[0m\n"
 printf "3. Font download and configuration \033[1m(system-wide)\033[0m\n"
 printf "4. Install manpage, terminfo, and extension \033[1m(system-wide)\033[0m\n"
 printf "5. Uninstall st+ and related files \033[1m(system-wide)\033[0m\n"
-printf "6. Shift+Enter key behaviour\n"
-printf "7. Reset st+ configuration\n"
+printf "6. Reset st+ configuration\n"
+printf "7. Shift+Enter key behaviour\n"
 printf "8. Display st+ manpage\n\n"
 read -rep "Enter your choice: " choice
 case $choice in
@@ -324,8 +323,8 @@ case $choice in
 	3) _setup_fonts 0 ;;
 	4) _setup_extras ;;
 	5) _uninstall_st ;;
-	6) _setup_shiftenter ;;
-	7) _reset_st ;;
+	6) _reset_st ;;
+	7) _setup_shiftenter ;;
 	8) man st+ || read -r ;;
 	*) _exit_handler 0 ;;
 esac
