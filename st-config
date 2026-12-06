@@ -218,8 +218,10 @@ _uninstall_st() {
 
 # Function to configure the Shift+Enter key
 _setup_shiftenter() {
-	printf "\nShift+Enter can send a dedicated escape sequence so applications\nsuch as text editors and chat clients insert a new line instead of\nsending the input. Choose off if an application expects plain Enter.\n\n"
-	read -rep "Enter Shift+Enter behaviour (csi-u / off), default csi-u: " shiftenter
+	printf "\n\033[1mAllow Shift+Enter to send a dedicated csi-u sequence?\033[0m\n\n"
+	printf "Insert a new line instead of sending the input into applications such as text editors and chat clients.\n"
+	printf "Choose off if an application expects plain Enter.\n\n"
+	read -rep "Enter Shift+Enter behavior — off or csi-u (default): " shiftenter
 	case "$shiftenter" in
 		""|csi-u) shiftenter="csi-u" ;;
 		off) shiftenter="off" ;;
