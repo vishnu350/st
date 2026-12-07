@@ -106,7 +106,7 @@ If this file does not exist or was deleted, it will be regenerated with safe def
 
 Supported configuration values: `font rows cols alpha colorname shiftenter`
 
-`shiftenter` selects the Shift+Enter behaviour: `csi-u` (default) sends a sequence that modern terminal apps read as a new line, `off` makes Shift+Enter behave like plain Enter.
+`shiftenter` selects what Shift+Enter sends: `csi-u` (default) is a sequence that modern terminal apps read as a new line, `off` makes Shift+Enter behave like plain Enter.
 
 Running inside nested tmux sessions additionally needs extended keys enabled, otherwise Shift+Enter registers as plain Enter. Add these to `~/.tmux.conf`:
 

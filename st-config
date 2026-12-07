@@ -220,12 +220,12 @@ _uninstall_st() {
 _setup_shiftenter() {
 	printf "\n\033[1mAllow Shift+Enter to send a dedicated csi-u sequence?\033[0m\n\n"
 	printf "Insert a new line instead of sending the input into apps\nsuch as text editors and chat clients.\n\n"
-	read -rep "Enter Shift+Enter behaviour — off or csi-u (default): " shiftenter
+	read -rep "Shift+Enter key configuration (off or csi-u, default csi-u): " shiftenter
 	case "$shiftenter" in
 		""|csi-u) shiftenter="csi-u" ;;
 		off) shiftenter="off" ;;
 		*)
-			printf "Invalid choice, setting default Shift+Enter behaviour.\n"
+			printf "Invalid choice, setting default Shift+Enter value.\n"
 			shiftenter="csi-u"
 			;;
 	esac
@@ -314,7 +314,7 @@ printf "3. Font download and configuration \033[1m(system-wide)\033[0m\n"
 printf "4. Install manpage, terminfo, and extension \033[1m(system-wide)\033[0m\n"
 printf "5. Uninstall st+ and related files \033[1m(system-wide)\033[0m\n"
 printf "6. Reset st+ configuration\n"
-printf "7. Shift+Enter key behaviour\n"
+printf "7. Shift+Enter key configuration\n"
 printf "8. Display st+ manpage\n\n"
 read -rep "Enter your choice: " choice
 case $choice in
