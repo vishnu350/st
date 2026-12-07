@@ -98,7 +98,7 @@ _setup_colors() {
 	# Set alpha value
 	read -rep "Enter terminal window opacity value (default 0.92): " alpha
 	if ! awk -v val="$alpha" 'BEGIN { exit !(val > 0 && val < 1.0) }'; then
-		printf "Invalid choice, setting default opacity value.\n"
+		printf "Setting default opacity value.\n"
 		alpha=0.92
 	fi
 	sed -i "s/^alpha=\"[^:]*\"/alpha=\"${alpha}\"/" "$HOME"/.st.conf || _error_handler
@@ -148,7 +148,7 @@ _setup_fonts() {
 	# Select font size to use
 	read -rep "Enter the font size to use (set to 0 for auto): " font_size
 	if ! [[ "$font_size" =~ ^[0-9]+$ ]] || [ "$font_size" -lt 1 ] || [ "$font_size" -gt 50 ]; then
-		printf "Invalid size, selecting auto font size.\n\n"
+		printf "Selecting auto font size.\n\n"
 		font_size=0
 	fi
 
@@ -220,12 +220,12 @@ _uninstall_st() {
 _setup_shiftenter() {
 	printf "\n\033[1mAllow Shift+Enter to send a dedicated csi-u sequence?\033[0m\n\n"
 	printf "Insert a new line instead of sending the input into apps\nsuch as text editors and chat clients.\n\n"
-	read -rep "Shift+Enter key configuration (off or csi-u, default csi-u): " shiftenter
+	read -rep "Shift+Enter key configuration (off or csi-u): " shiftenter
 	case "$shiftenter" in
-		""|csi-u) shiftenter="csi-u" ;;
+		csi-u) shiftenter="csi-u" ;;
 		off) shiftenter="off" ;;
 		*)
-			printf "Invalid choice, setting default Shift+Enter value.\n"
+			printf "Setting default Shift+Enter value (csi-u).\n"
 			shiftenter="csi-u"
 			;;
 	esac
