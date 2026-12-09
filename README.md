@@ -4,17 +4,25 @@
 <img src="https://github.com/user-attachments/assets/115a988b-0354-4098-947e-05fb92bc9f5e" alt="drawing" width="30%" />
 <img src="https://github.com/user-attachments/assets/14914cf1-5bfb-4f2f-859e-5d15da46ade0" alt="drawing" width="30%"/>
 
-Simple Terminal+ is a beautiful, SIXEL-capable, lightweight terminal (~100KB) with just-enough essential features for rock-solid stability in daily usage. It is best used with tmux combined with a [nerd-fonts](https://www.nerdfonts.com/) of your choice.
+Simple Terminal+ is a beautiful, SIXEL-capable, lightweight terminal (~100KB) with just-enough essential features for rock-solid stability in daily usage. It is designed to be used with tmux, combined with a [nerd-fonts](https://www.nerdfonts.com/) of your choice.
+- ❌ No pointless features or GUI menus/tabs.
+- ❌ No [GPU resource hogging](https://github.com/kovidgoyal/kitty/issues/7114).
+
+**If you are a heavy tmux user** and just want an AppImage of a fast, minimal, lightweight, rock-solid terminal that supports SIXEL and other essential features, then st+ is for you.
+
+**It is also perfect for Agentic AI use**, works well with harnesses running long sessions without ever crashing.
+
+
+# Features
 
 This is a fork of [st](https://st.suckless.org) that bundles a curated set of patches and quality-of-life features:
 - **Features SIXEL support!** Allows editors such as Neovim to display images via [plugins](https://github.com/3rd/image.nvim), or `lsix` to list images.
-- **Perfect for Agentic AI use**. Works well with harnesses running long sessions through tmux.
 - **Automatically install a [nerd-font](https://www.nerdfonts.com/)** or download a beautiful [Gogh](https://gogh-co.github.io/Gogh/) color scheme via the `st-config` command.
 - **Customizable color scheme** with built-in support for over 300+ [Gogh](https://gogh-co.github.io/Gogh/) color schemes.
 - Proper "Open Terminal Here" integration for Nautilus, including "Open in Remote/Local Terminal" for remote connections.
 - Minimal configuration file in `~/.st.conf` to store all settings.
 - Highlight URLs (hold Shift+Ctrl) and follow it with a click.
-- [Shift-Enter](https://blog.fsck.com/agent-blog/2026/02/26/terminal-keyboard-protocol) support for modern terminal apps.
+- [Shift-Enter](https://blog.fsck.com/agent-blog/2026/02/26/terminal-keyboard-protocol) support for modern terminal apps such as chat clients and AI agents.
 - Auto-calculate default font size (Shift+Ctrl+PgUp/PgDn to change).
 - Scrollback (Shift+Mouse Scroll or Shift+PgUp/PgDn).
 - Working directory (needed for "Open Terminal Here" integration).
@@ -26,8 +34,6 @@ This is a fork of [st](https://st.suckless.org) that bundles a curated set of pa
 - Bold-is-not-bright patch (accurate bold colors)
 - AppImage version will work even on 10 year old distros.
 - Easy AppImage install flow via AM: `am i st+`
-
-If you are a heavy tmux user and just want an AppImage of a fast, minimal, lightweight, rock-solid terminal that supports SIXEL and other essential features, then st+ is for you.
 
 
 # Benchmarking
