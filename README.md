@@ -5,12 +5,12 @@
 <img src="https://github.com/user-attachments/assets/14914cf1-5bfb-4f2f-859e-5d15da46ade0" alt="drawing" width="30%"/>
 
 Simple Terminal+ is a beautiful, SIXEL-capable, lightweight terminal (~100KB) with just-enough essential features for rock-solid stability in daily usage. It is designed to be used with tmux combined with [nerd-fonts](https://www.nerdfonts.com/).
-- ❌ No pointless features or GUI menus/tabs.
+- ❌ No bloated GUI menus/tabs, pointless features or update cycles.
 - ❌ No [GPU resource hogging](https://github.com/kovidgoyal/kitty/issues/7114).
 
 **If you are a heavy tmux user** and just want an AppImage of a fast, minimal, lightweight, rock-solid terminal that supports SIXEL and other essential features, then st+ is for you.
 
-**It is also perfect for Agentic AI use**, works well with harnesses running long sessions without ever crashing.
+**Perfect for durable agentic use**, if that's your thing. Works well with harnesses running long sessions without ever crashing.
 
 
 # Features
